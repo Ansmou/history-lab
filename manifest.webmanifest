@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "World History",
+  "short_name": "History",
+  "description": "World History told as a detective story for ages 8 to 12: clues, time order, the first cities, writing, trade and two sides of a story. A first look at IGCSE skills.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffe3c0",
+  "theme_color": "#8a3b3f",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
