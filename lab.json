@@ -4,13 +4,13 @@
   "name": "World History",
   "shortName": "History",
   "title": "World History for ages 8 to 12 | Learn with Famza",
-  "description": "World History told as a detective story for ages 8 to 12: clues, time order, the first cities, writing, trade and two sides of a story. A first look at IGCSE skills.",
-  "about": "World History is a set of story lessons for children aged 8 to 12. In an old travellers' inn, children solve a case about a box hidden in a wall, and find out how we know about the past: clues, time order, first cities, writing, trade and what to do when two accounts differ. It is a first look that builds skills children use later at IGCSE and O Level.",
+  "description": "World History told as detective stories for ages 8 to 12: clues, time order, first cities, writing, trade, and how ideas like paper, zero, maps and clocks travelled.",
+  "about": "World History is a set of story lessons for children aged 8 to 12. In an old travellers' inn, children solve two cases: a box hidden in a wall, and an old book with no author. They find out how we know about the past, how first cities, writing and trade began, and how paper, zero, maps, clocks, medicine and arches passed from land to land. It is a first look that builds skills children use later at IGCSE and O Level.",
   "icon": "🏺",
   "themeColour": "#8a3b3f",
   "offline": true,
   "notes": [
     "Dates of long ago are given with \"about\", because historians are still finding out more.",
-    "The numbers in the village and donkey toys are pretend, and the screen says so."
+    "The numbers in many of the toys are pretend, and the screen says so."
   ]
 }
