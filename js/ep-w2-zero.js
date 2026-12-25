@@ -98,7 +98,7 @@ NEXT.episode({
     {who:'nilofar',face:'happy',say:'Our digits began in India. A stone carved in Gwalior more than 1,100 years ago has 270 and 50 on it. The zeros are small circles.'},
     {who:'nilofar',face:'think',say:'About 1,400 years ago in India, Brahmagupta wrote down rules for doing sums with zero. It was not just a gap now. It was a number.'},
     {who:'nilofar',face:'happy',scene:'roundCity',say:'Shut your eyes. Picture a brick city on a wide river: Baghdad, in Iraq today. About 1,200 years ago al-Khwarizmi wrote a book there on counting the Indian way.'},
-    {who:'rubina',face:'happy',scene:'roundCity',say:'From there the digits went west to North Africa. A young Italian, Fibonacci, learnt them in Algeria. In 1202 he put them in a book of his own.'},
+    {who:'rubina',face:'happy',scene:'roundCity',say:'From there the digits went west to North Africa and Spain. Later a young Italian, Fibonacci, learnt them in Algeria. In 1202 he put them in a book of his own.'},
     {who:'shahmir',face:'think',say:'So people in Europe called them Arabic numbers, because they learnt them from Arabic speakers. And Arabic books called them Indian!'},
     {who:'zimal',face:'happy',say:'And the shapes changed on the way. That is why a two can be 2, or ٢, or २. They are cousins!'},
     {who:'mirchi',face:'happy',say:'Zero biscuits is a number. I do not like it. Put a one in front of it, please. Meh-eh!'}
