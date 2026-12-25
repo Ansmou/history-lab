@@ -125,7 +125,7 @@ NEXT.episode({
     {who:'nilofar',face:'happy',say:function(E){return (E.pred==='no'?'You said it is just turned. Exactly! ':'You said it is wrong. Most of us are used to north at the top. ')+'Turn a map, and every place is still where it was next to the others.';}},
     {who:'nilofar',face:'think',say:'Somebody chooses what goes at the top. North is a habit, not a rule. One of the oldest maps we know of, on clay from Iraq today, has east at the top.'},
     {who:'shahmir',face:'happy',say:'The riddle was a map. And a {{mapmaker}} cannot walk everywhere. So he or she must ask people.'},
-    {who:'nilofar',face:'happy',scene:'seaCity',say:'Shut your eyes. Picture a harbour town on the island of Sicily, nearly 900 years ago. Al-Idrisi, a traveller and scholar from North Africa, was making a map of the world he knew.'},
+    {who:'nilofar',face:'happy',scene:'seaCity',say:'Shut your eyes. Picture a harbour town on the island of Sicily, nearly 900 years ago. Al-Idrisi, a traveller and scholar from North Africa, was mapping the world for King Roger of Sicily. Other scholars at the court helped him.'},
     {who:'nilofar',face:'happy',scene:'seaCity',say:'For about fifteen years travellers were asked what they had seen. Each {{report}} was compared with the others. He kept what they agreed on.'},
     {who:'nilofar',face:'think',scene:'seaCity',say:'He finished in 1154: 70 map sheets in a book, and one great map cut into a disc of silver. South was at the top.'},
     {who:'zimal',face:'wow',say:'A map made of silver! The Shiniest Way to Get Lost!'},
