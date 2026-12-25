@@ -24,6 +24,7 @@ window.PACK={
     shahmir:{name:'Shahmir',art:'shahmir',color:'#c3cdf2',voice:[275,.35],hold:'noteBook'},
     mirchi:{name:'Mirchi',art:'mirchi',color:'#ffd9a8',voice:[480,.3],small:true,sfx:'boing'},
     gulzar:{name:'Mistri Gulzar',art:'gulzar',color:'#dccfae',voice:[130,.3],hold:'plumbLine'},
+    rubina:{name:'Rubina Apa',art:'rubina',color:'#d5dba8',voice:[225,.33],hold:'eyeGlass'},   /* the World 2 GUEST: mends old books */
     narrator:{name:'The story',color:'#e8dcc8',voice:[230,.2]}
   },
   roles:{teacher:'nilofar',asker:'zimal',pupil:'mirchi',riddler:'shahmir'},
@@ -38,7 +39,8 @@ window.PACK={
 
   /* ---- worlds: one crate each on the bench. Later worlds are added to this list, never renumbered. ---- */
   worlds:[
-    {id:'w1',name:'The Old Inn',prop:'wallBox',serial:'The Case of the Box in the Wall'}
+    {id:'w1',name:'The Old Inn',prop:'wallBox',serial:'The Case of the Box in the Wall'},
+    {id:'w2',name:'Roads and Ideas',prop:'oldBook',serial:'The Case of the Book With No Author'}
   ],
 
   /* ---- words the engine says (in the cast's voice) ---- */
@@ -61,7 +63,7 @@ window.PACK={
   helper:null,
 
   /* ---- the grown-ups page ---- */
-  grownups:{note:'World History is a story-led first look at how we know about the past, for children aged 8 to 12: clues and guesses, putting time in order, cause and consequence, the first cities, the beginnings of writing, early trade, and what to do when two accounts differ. These are the skills used later in Cambridge IGCSE History and O Level History, but this is a foundation only. It does not cover the content of those courses, it is not exam practice, and it makes no claim to make a child exam-ready. Dates of long ago are given with “about”, and the story says so when historians disagree. The numbers in the village and donkey toys are pretend, to keep the sums small. The story begins with farming; what came before is left to families, and there is no religious teaching. Every “try it at home” idea uses things already at home and is meant to be done with a grown-up. Kahani Sarai and everyone in it are made up.',links:[]},
+  grownups:{note:'World History is a story-led first look at how we know about the past, for children aged 8 to 12: clues and guesses, putting time in order, cause and consequence, the first cities, the beginnings of writing, early trade, and what to do when two accounts differ. The second world is about how ideas travelled and changed: paper, zero and our digits, maps, clocks, medicine and arches. These are the skills used later in Cambridge IGCSE History and O Level History, but this is a foundation only. It does not cover the content of those courses, it is not exam practice, and it makes no claim to make a child exam-ready. Dates of long ago are given with “about”, and the story says so when historians disagree. The numbers in many of the toys are pretend, and the screen says so; they keep the sums small. The story begins with farming; what came before is left to families, and there is no religious teaching. Every “try it at home” idea uses things already at home and is meant to be done with a grown-up. Kahani Sarai and everyone in it are made up.',links:[]},
 
   homeLink:{text:'🦉 Learn with Famza',href:'/learnwithfamza/history/'},
 

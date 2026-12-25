@@ -1,5 +1,6 @@
 /* Story Lab: subject art for World History (cast, places, props and a few canvas helpers). Loaded after art.js.
-   Cast: nilofar, zimal, shahmir (ART.person), mirchi the young goat (small, drawn by hand, six faces), and the guest gulzar.
+   Cast: nilofar, zimal, shahmir (ART.person), mirchi the young goat (small, drawn by hand, six faces), and the guests gulzar (World 1) and rubina (World 2).
+   World 2 scenes: bookRoom (real) and four pictures in the mind: paperYard, roundCity, seaCity, clockTown.
    Scenes (800 x 340, each ends with o.inner): saraiYard (home), roomFour (the wall is whole), roomOpen (one brick is out and the box shows),
    and two pictures in the mind with a soft cloud edge: riverCity and stoneRoad.
    What a tall phone shows is x 226..574: everything the story needs sits inside that.
@@ -18,17 +19,27 @@ function hem(col,line){return '<path d="M28 155 L92 155 L95 176 Q60 183 25 176Z"
 function waistcoat(col,line){
   return '<path d="M38 100 Q46 97 51 99 L55 156 L33 156 L36 118Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.4" stroke-linejoin="round"/><path d="M82 100 Q74 97 69 99 L65 156 L87 156 L84 118Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.4" stroke-linejoin="round"/>';
 }
+/* World 2 is in autumn: over the same clothes everybody wears a warm shawl (the engine tells us the world in ART.ctx) */
+function shawl(col,line){return '<path d="M31 99 Q60 118 89 99 L95 122 Q60 146 25 122Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M27 118 Q60 140 93 118" fill="none" stroke="#fff3d6" stroke-width="2" stroke-dasharray="4 3"/><path d="M70 126 L86 121 L89 158 L75 161Z" fill="'+col+'" stroke="'+line+'" stroke-width="1.6" stroke-linejoin="round"/><path d="M75 161 v6 M80 160 v6 M85 159 v6" stroke="'+line+'" stroke-width="2" stroke-linecap="round"/>';}
+function dressed(col,line,o){
+  var base=ART.person(o),warm=null;
+  return function(f,h){
+    if(!(ART.ctx&&ART.ctx.world==='w2'))return base(f,h);
+    if(!warm){var w={},k;for(k in o)w[k]=o[k];w.extra=(o.extra||'')+shawl(col,line);warm=ART.person(w);}
+    return warm(f,h);
+  };
+}
 /* Nilofar Khanum: maroon headscarf with a cream edge, teal kameez, a sand work apron with two pockets */
-ART.cast.nilofar={fn:ART.person({skin:'#b67d55',hair:'hijab',scarf:'#7b2d43',top:'#4f8a94',topDark:'#3a6a73',bottom:'#f3ead9',shoes:'#5a3b2a',
+ART.cast.nilofar={fn:dressed('#c9803a','#8f5520',{skin:'#b67d55',hair:'hijab',scarf:'#7b2d43',top:'#4f8a94',topDark:'#3a6a73',bottom:'#f3ead9',shoes:'#5a3b2a',
   extra:hem('#4f8a94','#3a6a73')+'<path d="M22 104 Q60 120 98 104 L101 116 Q80 128 60 124 Q40 128 19 116Z" fill="#7b2d43"/><path d="M26 112 Q60 126 94 112" fill="none" stroke="#f0d9b8" stroke-width="1.8"/>'
     +'<path d="M42 122 Q60 118 78 122 L84 168 Q60 175 36 168Z" fill="#d9bd8b" stroke="#a88a58" stroke-width="1.5"/><path d="M36 128 H84" stroke="#a88a58" stroke-width="2"/><path d="M42 142 h14 v13 h-14z M64 142 h14 v13 h-14z" fill="#e8d2a8" stroke="#a88a58" stroke-width="1.4"/><path d="M68 142 l2 -9 M73 142 l3 -8" stroke="#8a5a2a" stroke-width="2.4" stroke-linecap="round"/>'})};
 /* Zimal: two plaits with coral ties, turquoise kameez with yellow dots, a coral dupatta round her shoulders */
-ART.cast.zimal={fn:ART.person({skin:'#c58a5c',hair:'short',hairCol:'#251a15',top:'#1fa2a6',topDark:'#167b7e',bottom:'#f7e6b8',shoes:'#e4572e',
+ART.cast.zimal={fn:dressed('#7a4fa0','#54336f',{skin:'#c58a5c',hair:'short',hairCol:'#251a15',top:'#1fa2a6',topDark:'#167b7e',bottom:'#f7e6b8',shoes:'#e4572e',
   extra:NECK('#c58a5c')+hem('#1fa2a6','#167b7e')+'<g fill="none" stroke="#251a15" stroke-width="8" stroke-linecap="round"><path d="M33 58 Q22 76 27 98"/><path d="M87 58 Q98 76 93 98"/></g><g stroke="#4a3528" stroke-width="1.6"><path d="M24 74 l7 4 M23 84 l8 3 M96 74 l-7 4 M97 84 l-8 3"/></g><circle cx="27" cy="101" r="4.6" fill="#ff8a65"/><circle cx="93" cy="101" r="4.6" fill="#ff8a65"/>'
     +'<path d="M36 100 Q60 122 84 100 L87 113 Q60 136 33 113Z" fill="#ff8a65" stroke="#d9623f" stroke-width="1.2"/><path d="M72 116 L86 111 L90 146 L78 149Z" fill="#ff8a65" stroke="#d9623f" stroke-width="1.2"/><path d="M79 143 l10 -3" stroke="#fff3d6" stroke-width="2"/>'
     +'<g fill="#ffd166"><circle cx="44" cy="136" r="2.2"/><circle cx="58" cy="140" r="2.2"/><circle cx="50" cy="150" r="2.2"/><circle cx="66" cy="152" r="2.2"/><circle cx="38" cy="150" r="2.2"/></g>'})};
 /* Shahmir: glasses, indigo kurta, a sand waistcoat with three pencils and a label */
-ART.cast.shahmir={fn:ART.person({skin:'#a9744a',hair:'curly',hairCol:'#1f1916',glasses:true,top:'#5468b8',topDark:'#3e4f92',bottom:'#eee6d6',shoes:'#3f3a52',
+ART.cast.shahmir={fn:dressed('#3f7f62','#285541',{skin:'#a9744a',hair:'curly',hairCol:'#1f1916',glasses:true,top:'#5468b8',topDark:'#3e4f92',bottom:'#eee6d6',shoes:'#3f3a52',
   extra:NECK('#a9744a')+hem('#5468b8','#3e4f92')+waistcoat('#e0c592','#a98a54')+'<path d="M37 118 h13 v11 h-13z" fill="#cda96c" stroke="#a98a54" stroke-width="1.2"/><g stroke-width="2.6" stroke-linecap="round"><path d="M40 118 v-8" stroke="#e4572e"/><path d="M44 118 v-10" stroke="#2f8f46"/><path d="M48 118 v-7" stroke="#17395c"/></g><path d="M70 122 l12 -2 l1 9 l-12 2z" fill="#fff" stroke="#8a95a0" stroke-width="1"/><path d="M72 126 l8 -1.4" stroke="#17395c" stroke-width="1.4"/>'})};
 /* Mistri Gulzar: grey hair and beard, brown kurta, moss waistcoat, a little brick dust */
 ART.cast.gulzar={fn:ART.person({skin:'#9a6a46',hair:'short',hairCol:'#d6d1c6',beard:true,top:'#b98b62',topDark:'#94693f',bottom:'#e6dcc8',shoes:'#5a3b2a',
@@ -244,8 +255,153 @@ ART.scenes.stoneRoad=function(o){
 };
 ART.scenes.stoneRoad.label='A picture in the mind: a stony path under snowy mountains, with donkeys carrying packs';
 
+/* ==================== WORLD 2 "Roads and Ideas" ==================== */
+/* Rubina Apa mends old books: olive headscarf, plum kameez, a tool roll across her front */
+ART.cast.rubina={fn:ART.person({skin:'#a8704a',hair:'hijab',scarf:'#6f7f3a',glasses:true,top:'#8a4a6e',topDark:'#693552',bottom:'#efe6d4',shoes:'#4a3428',
+  extra:hem('#8a4a6e','#693552')+'<path d="M24 104 Q60 120 96 104 L99 116 Q80 127 60 123 Q40 127 21 116Z" fill="#6f7f3a"/><path d="M28 111 Q60 125 92 111" fill="none" stroke="#e6dba8" stroke-width="1.8"/><path d="M34 132 H86 V152 H34Z" fill="#c9a46a" stroke="#8a6a38" stroke-width="1.6"/><path d="M45 132 V152 M56 132 V152 M67 132 V152 M77 132 V152" stroke="#8a6a38" stroke-width="1.3"/><g stroke-width="3" stroke-linecap="round"><path d="M40 134 v-8" stroke="#f3ead9"/><path d="M51 134 v-10" stroke="#e4572e"/><path d="M62 134 v-8" stroke="#2f79ab"/><path d="M72 134 v-10" stroke="#8a5a2a"/></g>'})};
+
+/* ---------- props: the book and its clues ---------- */
+function page(inner,fill){return '<path d="M14 6 H86 V94 H14Z" fill="'+(fill||'#f7ecd0')+'" stroke="#b89a5e" stroke-width="3.4" stroke-linejoin="round"/>'+inner;}
+P.oldBook='<path d="M16 12 H78 Q86 12 86 20 V90 H22 Q14 90 14 82 V18 Q14 12 16 12Z" fill="#6b4a30" stroke="#3a2618" stroke-width="4" stroke-linejoin="round"/><path d="M22 82 H86 V90 H22 Q16 86 22 82Z" fill="#f3e6c4"/><path d="M26 12 V82" stroke="#3a2618" stroke-width="3"/><path d="M36 26 H76 V66 H36Z" fill="none" stroke="#d9b866" stroke-width="3"/><path d="M56 34 L68 46 L56 58 L44 46Z" fill="none" stroke="#d9b866" stroke-width="3"/><path d="M86 20 l-9 5 l9 6 M20 60 l8 5" fill="none" stroke="#b98d5e" stroke-width="2.6"/>';
+P.bookOpen='<path d="M4 22 Q28 10 50 24 Q72 10 96 22 V84 Q72 74 50 88 Q28 74 4 84Z" fill="#f7ecd0" stroke="#6b4a30" stroke-width="4" stroke-linejoin="round"/><path d="M50 24 V88" stroke="#b89a5e" stroke-width="3"/><path d="M13 36 Q28 29 42 36 M13 48 Q28 41 42 48 M13 60 Q28 53 42 60 M58 36 Q72 29 87 36 M58 48 Q72 41 87 48" fill="none" stroke="#5a3b2a" stroke-width="2.8" stroke-linecap="round"/><circle cx="72" cy="63" r="7" fill="none" stroke="#5a3b2a" stroke-width="2.8"/>';
+P.paperKinds='<g stroke="#8f7440" stroke-width="2.6"><path d="M6 8 H46 V46 H6Z" fill="#f9f1da"/><path d="M54 8 H94 V46 H54Z" fill="#e9d3a0"/><path d="M6 54 H46 V92 H6Z" fill="#dfe3cf"/><path d="M54 54 H94 V92 H54Z" fill="#f3dccb"/></g><g stroke="#b59a62" stroke-width="1.6"><path d="M10 14 H42 M10 19 H42 M10 24 H42 M10 29 H42 M10 34 H42 M10 39 H42 M26 11 V43"/><path d="M60 11 V43 M68 11 V43 M76 11 V43 M84 11 V43"/></g><g fill="#8a7a4a"><path d="M12 62 l7 3 M22 74 l8 -3 M32 62 l6 5 M14 84 l7 -3 M34 82 l7 3" stroke="#8a7a4a" stroke-width="2.4" stroke-linecap="round"/></g><g fill="#c08a72"><circle cx="64" cy="64" r="2.4"/><circle cx="76" cy="70" r="2.4"/><circle cx="86" cy="62" r="2.4"/><circle cx="68" cy="82" r="2.4"/><circle cx="82" cy="84" r="2.4"/></g>';
+P.pageNumbers='<g font-family="'+FONT+'" font-weight="800" font-size="25" text-anchor="middle" fill="#5a3b2a">'+[['1',20,31],['٢',50,31],['३',80,31],['4',20,79],['٥',50,79],['VI',80,79]].map(function(q){return '<path d="M'+(q[1]-13)+' '+(q[2]-24)+' h26 v38 h-26z" fill="#f7ecd0" stroke="#b89a5e" stroke-width="2.4"/><text x="'+q[1]+'" y="'+(q[2]+4)+'">'+q[0]+'</text>';}).join('')+'</g>';
+P.innMap=page('<path d="M22 30 H78 V74 H22Z" fill="none" stroke="#5a3b2a" stroke-width="3"/><path d="M22 40 H34 V74 M44 30 V40 H78" fill="none" stroke="#5a3b2a" stroke-width="2.4"/><circle cx="66" cy="62" r="6.4" fill="#9ccbe0" stroke="#5a3b2a" stroke-width="2.4"/><path d="M48 66 v-7" stroke="#5a3b2a" stroke-width="2.4"/><circle cx="48" cy="56" r="4" fill="#74b85c" stroke="#3f7d3a" stroke-width="1.6"/><path d="M50 26 V12 M45 17 L50 11 L55 17" fill="none" stroke="#c4442e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 84 H58" stroke="#5a3b2a" stroke-width="3" stroke-linecap="round"/>');
+P.twoTrees='<path d="M4 20 H46 V84 H4Z M54 20 H96 V84 H54Z" fill="#f7ecd0" stroke="#b89a5e" stroke-width="3"/><path d="M8 76 H42 M58 76 H92" stroke="#5a3b2a" stroke-width="2.4"/><path d="M28 76 V62 H40 V76 M26 62 L34 54 L42 62" fill="none" stroke="#5a3b2a" stroke-width="2.4"/><path d="M16 76 V68" stroke="#5a3b2a" stroke-width="2.4"/><circle cx="16" cy="65" r="4.4" fill="#74b85c" stroke="#3f7d3a" stroke-width="1.6"/><path d="M76 76 V54 H90 V76" fill="none" stroke="#5a3b2a" stroke-width="2.4"/><path d="M67 76 V46" stroke="#5a3b2a" stroke-width="4"/><circle cx="68" cy="38" r="12" fill="#74b85c" stroke="#3f7d3a" stroke-width="2"/>';
+P.bowlPage=page('<path d="M24 46 H76 Q74 72 50 74 Q26 72 24 46Z" fill="#e0a868" stroke="#5a3b2a" stroke-width="3"/><circle cx="50" cy="72" r="3.4" fill="#17395c"/><path d="M50 78 v8 M45 81 l5 6 l5 -6" fill="none" stroke="#2f79ab" stroke-width="2.6" stroke-linecap="round"/><path d="M40 34 Q40 18 50 18 Q60 18 60 34Z M36 34 H64" fill="#e8b948" stroke="#5a3b2a" stroke-width="2.6"/><circle cx="50" cy="38" r="2.6" fill="#5a3b2a"/><g font-family="'+FONT+'" font-weight="800" font-size="9" text-anchor="middle" fill="#5a3b2a"><text x="24" y="20">1</text><text x="24" y="30">2</text><text x="24" y="40">3</text></g><path d="M68 16 H80 M68 22 H78 M68 28 H80 M20 80 H36 M20 86 H32 M64 80 H80 M64 86 H76" stroke="#5a3b2a" stroke-width="1.8" stroke-linecap="round"/>');
+P.crossedPage=page('<path d="M24 22 H76 M24 32 H70 M24 42 H74" stroke="#5a3b2a" stroke-width="3" stroke-linecap="round"/><path d="M20 16 L80 48 M80 16 L20 48" stroke="#2f5fc4" stroke-width="4" stroke-linecap="round"/><path d="M24 62 H74 M24 71 H60" stroke="#2f5fc4" stroke-width="3" stroke-linecap="round"/><path d="M24 84 H50" stroke="#2f8f46" stroke-width="3.4" stroke-linecap="round"/>');
+P.archPage=page('<path d="M26 80 V52 Q28 30 50 22 Q72 30 74 52 V80 H64 V54 Q62 40 50 34 Q38 40 36 54 V80Z" fill="#dcb27a" stroke="#5a3b2a" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 66 H36 M64 66 H74 M27 50 L37 53 M73 50 L63 53 M33 36 L41 43 M67 36 L59 43 M46 24 L47 35 M54 24 L53 35" stroke="#5a3b2a" stroke-width="2.2"/>');
+P.stuckPages='<path d="M12 18 H80 V86 H12Z" fill="#e6d3a6" stroke="#8f7440" stroke-width="3.4"/><path d="M18 12 H88 V80 Q70 72 60 80 Q46 88 34 80 L18 82Z" fill="#f7ecd0" stroke="#8f7440" stroke-width="3.4" stroke-linejoin="round"/><path d="M88 80 L74 62 Q84 60 88 64Z" fill="#fff" stroke="#8f7440" stroke-width="2.4"/><path d="M28 26 h22 M28 36 h14" stroke="#a88a50" stroke-width="3" stroke-linecap="round" opacity=".6"/><g fill="#9cc4d8" opacity=".8"><ellipse cx="58" cy="46" rx="15" ry="10"/><ellipse cx="38" cy="58" rx="10" ry="7"/></g>';
+/* six small drawings in six inks: a leaf, a ring, a compass, a drop, a ladle, a doorway */
+P.sixMarks=page('<path d="M24 14 H76" stroke="#5a3b2a" stroke-width="3.4" stroke-linecap="round"/><path d="M24 22 H66" stroke="#5a3b2a" stroke-width="3.4" stroke-linecap="round"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M31 30 Q41 38 31 50 Q21 38 31 30Z M31 34 V54" stroke="#2f8f46"/><circle cx="51" cy="42" r="8" stroke="#8a3b3f"/><circle cx="70" cy="42" r="8.6" stroke="#2f5fc4"/><path d="M70 36 V48 M64 42 H76" stroke="#2f5fc4"/><path d="M31 62 Q40 74 31 80 Q22 74 31 62Z" stroke="#1f8a9a"/><path d="M44 72 Q51 82 58 72 H44 M58 72 L60 60" stroke="#a0621a"/><path d="M64 82 V70 Q66 62 71 60 Q76 62 78 70 V82" stroke="#5a3b7a"/></g>');
+P.eyeGlass='<circle cx="42" cy="38" r="26" fill="#dff1fa" stroke="#5a3b2a" stroke-width="8"/><path d="M30 28 Q36 20 46 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M61 58 L88 88" stroke="#5a3b2a" stroke-width="13" stroke-linecap="round"/><path d="M63 60 L87 87" stroke="#a8683a" stroke-width="6" stroke-linecap="round"/>';
+/* ---------- props: chapter 1, things to write on ---------- */
+P.bambooSlips='<g fill="#cdbb6a" stroke="#7f6e2c" stroke-width="2.4">'+[12,24,36,48,60,72].map(function(x){return '<rect x="'+x+'" y="10" width="11" height="80" rx="3"/>';}).join('')+'</g><path d="M10 28 H86 M10 72 H86" stroke="#8a3b3f" stroke-width="4"/><g stroke="#3a2618" stroke-width="2.4" stroke-linecap="round">'+[17.5,29.5,41.5,53.5,65.5,77.5].map(function(x,i){return '<path d="M'+x+' 36 v5 M'+x+' 46 v'+(4+i%3*2)+' M'+x+' 60 v4"/>';}).join('')+'</g>';
+P.silkSheet='<path d="M12 22 Q30 10 50 20 Q70 30 90 16 V74 Q70 88 50 78 Q30 68 12 82Z" fill="#f6d9e2" stroke="#a8607a" stroke-width="3.4" stroke-linejoin="round"/><path d="M24 34 Q38 28 50 36 T78 36 M24 48 Q38 42 50 50 T78 50 M24 62 Q36 56 46 62" fill="none" stroke="#5a2a3e" stroke-width="3" stroke-linecap="round"/><path d="M20 24 Q18 50 20 74" stroke="#fff" stroke-width="3" fill="none"/>';
+P.paperSheet='<path d="M18 8 H70 L84 22 V92 H18Z" fill="#fffaf0" stroke="#a8936a" stroke-width="3.6" stroke-linejoin="round"/><path d="M70 8 V22 H84" fill="#efe3c4" stroke="#a8936a" stroke-width="3"/><path d="M28 34 H72 M28 46 H72 M28 58 H64 M28 70 H70" stroke="#5a3b2a" stroke-width="3" stroke-linecap="round"/>';
+P.rags='<path d="M8 60 L26 34 L44 46 L38 74 L18 80Z" fill="#2f79ab" stroke="#1d4e70" stroke-width="3" stroke-linejoin="round"/><path d="M40 28 L66 20 L76 42 L58 58 L42 48Z" fill="#c4553d" stroke="#7a2f1d" stroke-width="3" stroke-linejoin="round"/><path d="M48 58 L78 50 L94 70 L76 88 L48 84Z" fill="#f0dcae" stroke="#94743a" stroke-width="3" stroke-linejoin="round"/><path d="M50 30 l16 -4 M56 66 l24 2 M58 76 l16 2 M20 58 l12 -8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>';
+P.paperFrame='<rect x="8" y="16" width="84" height="66" rx="4" fill="#a8683a" stroke="#6b3f20" stroke-width="4"/><rect x="18" y="26" width="64" height="46" fill="#fbf5e6" stroke="#6b3f20" stroke-width="2.6"/><path d="M18 33 H82 M18 40 H82 M18 47 H82 M18 54 H82 M18 61 H82 M18 67 H82 M39 26 V72 M61 26 V72" stroke="#cdb98a" stroke-width="1.8"/><g fill="#6fb8dc"><path d="M26 84 q4 7 0 11 q-4 -4 0 -11z M50 84 q4 7 0 11 q-4 -4 0 -11z M74 84 q4 7 0 11 q-4 -4 0 -11z"/></g>';
+/* ---------- chapter 2 ---------- */
+P.countTray='<rect x="5" y="14" width="90" height="56" rx="6" fill="#a8683a" stroke="#6b3f20" stroke-width="4"/><path d="M12 21 H34 V63 H12Z M39 21 H61 V63 H39Z M66 21 H88 V63 H66Z" fill="#f3e6c4"/><g fill="#2348a8" stroke="#14286a" stroke-width="1.6"><circle cx="19" cy="54" r="5"/><circle cx="28" cy="54" r="5"/><circle cx="73" cy="54" r="5"/><circle cx="82" cy="54" r="5"/><circle cx="73" cy="43" r="5"/><circle cx="82" cy="43" r="5"/><circle cx="77" cy="32" r="5"/></g><circle cx="50" cy="42" r="8" fill="none" stroke="#c4442e" stroke-width="4"/><g font-family="'+FONT+'" font-weight="800" font-size="22" text-anchor="middle" fill="#17395c"><text x="23" y="91">2</text><text x="50" y="91">0</text><text x="77" y="91">5</text></g>';
+P.zeroStone='<path d="M10 26 Q14 10 34 12 H72 Q90 12 92 30 V76 Q90 90 72 90 H28 Q10 90 10 74Z" fill="#c9b8a0" stroke="#7a6a54" stroke-width="4"/><g font-family="'+FONT+'" font-weight="800" text-anchor="middle" fill="#4a3d2e"><text x="50" y="60" font-size="32">270</text></g><path d="M22 74 H78 M22 26 H70" stroke="#8f7f68" stroke-width="3" stroke-linecap="round"/>';
+P.romanCard=page('<text x="50" y="46" font-size="27" font-weight="800" text-anchor="middle" fill="#5a3b2a" font-family="'+FONT+'">CCV</text><path d="M26 62 H74 M26 74 H62" stroke="#b89a5e" stroke-width="3" stroke-linecap="round"/>');
+/* ---------- chapter 3 ---------- */
+P.turnMap='<path d="M10 20 L36 12 L64 22 L90 12 V78 L64 88 L36 78 L10 88Z" fill="#dfeccb" stroke="#6b7f45" stroke-width="3.6" stroke-linejoin="round"/><path d="M36 12 V78 M64 22 V88" stroke="#a8bb82" stroke-width="2.4"/><path d="M16 60 Q34 44 50 56 T86 44" fill="none" stroke="#4fa3d1" stroke-width="5"/><path d="M28 34 A24 24 0 0 1 72 34" fill="none" stroke="#c4442e" stroke-width="5" stroke-linecap="round"/><path d="M64 30 L74 37 L77 25Z" fill="#c4442e"/><circle cx="66" cy="68" r="5" fill="#e4572e" stroke="#7a2f1d" stroke-width="2"/>';
+P.silverMap='<circle cx="50" cy="50" r="42" fill="#d6dee6" stroke="#7a8794" stroke-width="4"/><circle cx="50" cy="50" r="35" fill="none" stroke="#9aa7b3" stroke-width="2"/><path d="M24 46 Q30 28 46 32 Q58 24 72 38 Q78 52 64 56 Q56 70 42 64 Q26 62 24 46Z" fill="#b4c0cb" stroke="#6a7784" stroke-width="2.6"/><path d="M44 46 q6 -6 12 0" fill="none" stroke="#6a7784" stroke-width="2.6"/><path d="M18 34 Q26 18 40 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>';
+/* ---------- chapter 4 ---------- */
+P.sundial='<ellipse cx="50" cy="66" rx="42" ry="20" fill="#d8c49a" stroke="#8a7244" stroke-width="4"/><path d="M50 66 L42 24 L62 62Z" fill="#a8683a" stroke="#6b3f20" stroke-width="3" stroke-linejoin="round"/><path d="M50 66 L82 60" stroke="#5a4a30" stroke-width="6" opacity=".55"/><g stroke="#8a7244" stroke-width="3"><path d="M14 66 h7 M86 66 h-7 M50 81 v5 M22 77 l6 -3 M78 77 l-6 -3"/></g><circle cx="20" cy="18" r="10" fill="#ffd166" stroke="#d99a2b" stroke-width="3"/>';
+P.waterClock='<path d="M24 8 H76 L70 40 H30Z" fill="#cf9a6a" stroke="#8a5836" stroke-width="3.6" stroke-linejoin="round"/><path d="M28 20 H72 L70 36 H31Z" fill="#6fb8dc"/><path d="M50 42 v5 M50 52 v4" stroke="#2f79ab" stroke-width="4" stroke-linecap="round"/><path d="M20 58 H80 V92 H20Z" fill="#e8f3f8" stroke="#5f7f90" stroke-width="3.6"/><path d="M22 74 H78 V90 H22Z" fill="#6fb8dc"/><path d="M66 64 h10 M66 72 h10 M66 80 h10" stroke="#17395c" stroke-width="2.6"/>';
+P.weightClock='<path d="M22 10 H78 V56 H22Z" fill="#a8683a" stroke="#6b3f20" stroke-width="4"/><circle cx="50" cy="33" r="17" fill="#fff6dc" stroke="#6b3f20" stroke-width="3"/><path d="M50 33 V21 M50 33 L58 38" stroke="#17395c" stroke-width="3.6" stroke-linecap="round"/><path d="M36 56 V74 M64 56 V66" stroke="#6b7480" stroke-width="3"/><path d="M28 74 h16 v18 h-16z M57 66 h14 v14 h-14z" fill="#8a95a0" stroke="#4f5862" stroke-width="3"/>';
+P.bellBig='<path d="M20 74 Q28 66 28 44 Q28 18 50 18 Q72 18 72 44 Q72 66 80 74Z" fill="#e8b948" stroke="#8a6a1a" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="82" r="7" fill="#8a6a1a"/><path d="M44 16 Q50 4 56 16" fill="none" stroke="#8a6a1a" stroke-width="4"/><path d="M10 34 Q4 46 10 58 M90 34 Q96 46 90 58" fill="none" stroke="#c4442e" stroke-width="3.6" stroke-linecap="round"/>';
+P.pointerHand='<circle cx="50" cy="50" r="40" fill="#fff6dc" stroke="#6b3f20" stroke-width="5"/><g stroke="#6b3f20" stroke-width="4"><path d="M50 14 v9 M50 77 v9 M14 50 h9 M77 50 h9"/></g><path d="M50 50 L68 28" stroke="#c4442e" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="#c4442e"/>';
+P.dripBowl='<path d="M8 52 H92 V90 H8Z" fill="#9fd2ea" stroke="#4a88a8" stroke-width="3.6"/><path d="M22 40 H78 Q76 74 50 76 Q24 74 22 40Z" fill="#e0a868" stroke="#8a5836" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="40" rx="28" ry="7" fill="#c98a4c" stroke="#8a5836" stroke-width="3"/><path d="M50 74 V58 M44 64 L50 56 L56 64" fill="none" stroke="#2f79ab" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 58 q8 -5 16 0 M72 58 q8 -5 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+P.elephantClock='<path d="M14 52 Q14 36 32 36 H70 Q88 36 88 54 Q96 60 94 78 Q92 88 84 84 Q88 78 84 68 L78 66 V90 H66 V74 H36 V90 H24 V72 Q14 66 14 52Z" fill="#8f9aa8" stroke="#525c68" stroke-width="3.4" stroke-linejoin="round"/><path d="M66 42 Q54 48 60 62 Q70 66 76 54Z" fill="#a9b4c0" stroke="#525c68" stroke-width="2.6"/><circle cx="81" cy="50" r="2.4" fill="#1d2126"/><path d="M26 36 V16 H56 V36" fill="#e4572e" stroke="#7a2f1d" stroke-width="3"/><path d="M22 16 Q41 -4 60 16Z" fill="#e8b948" stroke="#8a6a1a" stroke-width="3" stroke-linejoin="round"/><path d="M41 22 v8 M41 26 h6" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/><path d="M20 40 H64 V50 H20Z" fill="#2f8f7a" stroke="#1d5f50" stroke-width="2.6"/><path d="M14 54 Q6 60 9 70" fill="none" stroke="#525c68" stroke-width="3" stroke-linecap="round"/>';
+/* ---------- chapter 5: a made-up illness and three made-up cures ---------- */
+P.onionSock='<path d="M34 6 H62 V46 Q64 54 78 60 Q92 68 84 82 Q78 92 60 88 L40 80 Q32 74 34 62Z" fill="#7fb0d0" stroke="#3f6f8f" stroke-width="4" stroke-linejoin="round"/><path d="M34 16 H62 M34 26 H62" stroke="#fff" stroke-width="4"/><path d="M48 68 Q36 54 48 44 Q50 38 52 44 Q64 54 54 68Z" fill="#c98ab0" stroke="#7a3f64" stroke-width="3"/><path d="M50 44 V66 M45 50 Q42 58 47 66" fill="none" stroke="#7a3f64" stroke-width="1.8"/>';
+P.purpleHat='<path d="M24 64 Q22 22 50 18 Q78 22 76 64Z" fill="#7a4fa0" stroke="#4a2d66" stroke-width="4" stroke-linejoin="round"/><path d="M12 64 Q50 52 88 64 Q86 78 50 78 Q14 78 12 64Z" fill="#9468bd" stroke="#4a2d66" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="8" fill="#ffd166" stroke="#b98c20" stroke-width="3"/>';
+P.starTea='<path d="M14 40 H70 Q70 82 42 84 Q14 82 14 40Z" fill="#5fa3b8" stroke="#3a7288" stroke-width="4" stroke-linejoin="round"/><path d="M70 48 Q90 46 86 60 Q82 70 66 68" fill="none" stroke="#3a7288" stroke-width="5"/><ellipse cx="42" cy="40" rx="28" ry="7" fill="#b9d98a" stroke="#3a7288" stroke-width="3"/><path d="M42 48 l4 9 l10 1 l-8 7 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -7 l10 -1z" fill="#ffe08a" stroke="#b98c20" stroke-width="2"/><path d="M32 28 q-6 -8 0 -16 M50 28 q-6 -8 0 -16" fill="none" stroke="#a9b8c4" stroke-width="4" stroke-linecap="round" class="steam"/>';
+P.fairCards='<g stroke="#17395c" stroke-width="3.6" stroke-linejoin="round"><path d="M6 24 L44 16 L52 82 L14 90Z" fill="#fff6dc"/><path d="M54 16 L94 22 L86 90 L48 82Z" fill="#dcefe0"/></g><path d="M22 38 l5 6 l11 -14" fill="none" stroke="#1f7a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 58 l22 -4 M22 70 l20 -4 M64 56 l20 3 M62 68 l20 3" stroke="#8a6a48" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="40" r="8" fill="none" stroke="#c4442e" stroke-width="4"/>';
+P.bigBook='<path d="M10 20 H78 L92 30 V88 H24 L10 78Z" fill="#7a2f3a" stroke="#45161e" stroke-width="4" stroke-linejoin="round"/><path d="M24 88 V32 H92" fill="none" stroke="#45161e" stroke-width="3"/><path d="M10 20 L24 32" stroke="#45161e" stroke-width="3"/><path d="M36 44 H80 V74 H36Z" fill="none" stroke="#e8c65a" stroke-width="3"/><path d="M46 55 H70 M46 64 H62" stroke="#e8c65a" stroke-width="3" stroke-linecap="round"/>';
+/* ---------- chapter 6 ---------- */
+P.flatStone='<path d="M8 28 H92 V44 H8Z" fill="#cdb08a" stroke="#7d6040" stroke-width="4" stroke-linejoin="round"/><path d="M14 46 H32 V92 H14Z M68 46 H86 V92 H68Z" fill="#dcc39c" stroke="#7d6040" stroke-width="4" stroke-linejoin="round"/>';
+/* the outline of an arch at angle a (pi = left foot, 0 = right foot): h = half the gap, t = how thick. A pointed arch is two bigger circles that meet */
+var MK_ARCH=function(a,h,t,pointed){
+  if(!pointed)return [Math.cos(a)*(h+t),Math.sin(a)*(h+t)];
+  var c=h*.62,R=h+c+t,left=a>Math.PI/2,u=left?(Math.PI-a)/(Math.PI/2):a/(Math.PI/2),th=u*Math.acos(c/R);
+  return [(left?-1:1)*(R*Math.cos(th)-c),R*Math.sin(th)];
+};
+function archStones(pointed){
+  var h='',i,j,n=9,q,a0,a1,mid=Math.PI/2;
+  for(i=0;i<n;i++){
+    a0=Math.PI-i*Math.PI/n;a1=Math.PI-(i+1)*Math.PI/n;
+    q=i===4?[[a0,0],[a0,16],[mid,16],[a1,16],[a1,0],[mid,0]]:[[a0,0],[a0,16],[a1,16],[a1,0]];
+    for(j=0;j<q.length;j++){var z=MK_ARCH(q[j][0],24,q[j][1],pointed);q[j]=r1(50+z[0])+' '+r1((pointed?62:54)-z[1]);}
+    h+='<path d="M'+q.join(' L')+'Z" fill="'+(i===4?'#e4884a':'#dcc39c')+'" stroke="#7d6040" stroke-width="2.6" stroke-linejoin="round"/>';
+  }
+  var y=pointed?62:54;
+  return h+'<path d="M10 '+y+' H26 V92 H10Z M74 '+y+' H90 V92 H74Z" fill="#dcc39c" stroke="#7d6040" stroke-width="3" stroke-linejoin="round"/>';
+}
+P.roundArch=archStones(false);
+P.pointArch=archStones(true);
+P.keyStone='<path d="M22 12 H78 L66 88 H34Z" fill="#e4884a" stroke="#8a4418" stroke-width="5" stroke-linejoin="round"/><path d="M34 26 H64 M37 42 H54" stroke="#ffd9b0" stroke-width="4" stroke-linecap="round"/><path d="M4 40 L18 46 M4 60 L22 62 M96 40 L82 46 M96 60 L78 62" stroke="#7d6040" stroke-width="5" stroke-linecap="round"/>';
+
+/* ==================== World 2 places ==================== */
+/* the reading room under the stairs: shelves, a lamp, a round table, rain on the window */
+ART.scenes.bookRoom=function(o){
+  var h='<rect width="800" height="262" fill="#d9b48a"/>'+bricks(0,0,800,262,44,18,'#b3885c',.35),i,j,x,cols=['#8a3b3f','#3f7f62','#c9803a','#2f5f8a','#6f7f3a','#7a4fa0','#a8683a'];
+  /* the stairs going up over the room */
+  h+='<path d="M520 0 H800 V118 H760 V94 H720 V70 H680 V46 H640 V24 H600 V0Z" fill="#b98550" stroke="#7a5333" stroke-width="3"/><path d="M600 24 H640 M640 46 H680 M680 70 H720 M720 94 H760" stroke="#7a5333" stroke-width="5"/>';
+  /* window with rain */
+  h+='<path d="'+archPath(300,104,14,150)+'" fill="#9c6b3a" stroke="#6b4526" stroke-width="2.6"/><path d="'+archPath(300,84,26,142)+'" fill="'+(o.sky==='night'?'#18244a':'#a9bccb')+'"/><g stroke="#e6f0f6" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M276 64 l-4 12 M294 54 l-4 12 M312 62 l-4 12 M328 78 l-4 12 M284 92 l-4 12 M304 98 l-4 12 M322 112 l-4 12 M272 116 l-4 12 M298 122 l-4 12"/></g><path d="M300 28 V142 M259 92 H341" stroke="#6b4526" stroke-width="4"/>';
+  /* shelves */
+  function shelf(x0,w,y){var s='<rect x="'+x0+'" y="'+y+'" width="'+w+'" height="8" fill="#8a5a2a" stroke="#5f3c1a" stroke-width="1.6"/>',x=x0+5,k=0;while(x<x0+w-18){var bw=9+((x*7+y)%3)*3,bh=30+((x*3+y)%4)*5;if((k+y)%9===5){x+=16;k++;continue;}s+='<rect x="'+x+'" y="'+(y-bh)+'" width="'+bw+'" height="'+bh+'" rx="1.6" fill="'+cols[(k*3+y)%7]+'" stroke="#3a2618" stroke-width="1.2"/><path d="M'+(x+2)+' '+(y-bh+7)+' h'+(bw-4)+'" stroke="#f0d9a0" stroke-width="1.6"/>';x+=bw+2;k++;}return s;}
+  h+=shelf(20,190,76)+shelf(20,190,138)+shelf(20,190,200)+shelf(400,180,86)+shelf(400,180,150);
+  /* a hanging lamp */
+  h+='<circle cx="380" cy="60" r="60" fill="#ffe7a0" opacity=".28"/><path d="M380 0 V34" stroke="#6b4526" stroke-width="3"/><path d="M362 34 H398 L392 72 H368Z" fill="#ffe08a" stroke="#8a5a2a" stroke-width="3"/><path d="M356 34 L380 20 L404 34Z M364 72 H396" fill="#c9803a" stroke="#8a5a2a" stroke-width="3" stroke-linejoin="round"/>';
+  /* floor and rug */
+  h+='<rect y="260" width="800" height="80" fill="#a87850"/><path d="M0 260 H800" stroke="#6f4a2c" stroke-width="4"/><g stroke="#946640" stroke-width="1.8"><path d="M0 286 H800 M0 314 H800 M120 262 v24 M320 262 v24 M560 262 v24 M700 286 v28 M220 286 v28 M460 286 v28"/></g><ellipse cx="400" cy="306" rx="190" ry="26" fill="#8a3b3f"/><ellipse cx="400" cy="306" rx="170" ry="20" fill="none" stroke="#f0d9a0" stroke-width="3" stroke-dasharray="9 6"/>';
+  return h+(o.sky==='night'?'<rect width="800" height="340" fill="#0b1030" opacity=".32"/>':'')+(o.inner||'');
+};
+ART.scenes.bookRoom.label='A little reading room under the stairs of the inn, with full shelves, a lamp and rain on the window';
+function skyDay(id,a,b){return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="800" height="260" fill="url(#'+id+')"/>';}
+/* a paper maker's yard by a stream: vats of wet pulp, sheets drying on a line */
+ART.scenes.paperYard=function(o){
+  var h=skyDay('hp1','#a9d8ee','#f3f8e6'),i,x;
+  h+='<path d="M0 206 Q110 140 230 190 Q350 128 470 184 Q600 134 800 198 V260 H0Z" fill="#a9c98a"/><path d="M44 220 V112 H214 V220Z" fill="#e6cfa2" stroke="#a88652" stroke-width="2.6"/><path d="M28 116 L129 66 L230 116Z" fill="#b5653d" stroke="#7a3f22" stroke-width="3" stroke-linejoin="round"/><path d="M104 220 V152 H152 V220Z" fill="#7a5330"/><path d="M600 220 V126 H780 V220Z" fill="#e6cfa2" stroke="#a88652" stroke-width="2.6"/><path d="M584 130 L690 82 L796 130Z" fill="#b5653d" stroke="#7a3f22" stroke-width="3" stroke-linejoin="round"/>';
+  h+='<rect y="218" width="800" height="122" fill="#c9d59a"/><path d="M0 318 Q200 296 400 312 Q600 328 800 304 V340 H0Z" fill="#6fb8dc" stroke="#4a8fb0" stroke-width="2"/>';
+  /* two lines of drying sheets */
+  h+='<g stroke="#8a5a2a" stroke-width="6" stroke-linecap="round"><path d="M236 236 V96 M410 236 V96 M584 236 V96"/></g><path d="M236 104 Q323 118 410 104 Q497 118 584 104" fill="none" stroke="#6b4a2a" stroke-width="2.6"/>';
+  for(i=0;i<8;i++){x=248+i*42+(i>3?6:0);h+='<path d="M'+x+' '+(108+(i%4===1||i%4===2?4:0))+' h32 v44 q-16 5 -32 0z" fill="'+(i%3===1?'#f6ead0':'#fffaf0')+'" stroke="#b9a67a" stroke-width="1.8"/>';}
+  /* vats */
+  h+='<g><ellipse cx="300" cy="246" rx="48" ry="14" fill="#8a5a2a"/><path d="M252 246 V276 Q300 300 348 276 V246 Q300 268 252 246Z" fill="#a8683a" stroke="#6b3f20" stroke-width="2.6"/><ellipse cx="300" cy="247" rx="40" ry="9.6" fill="#f3ecd8"/></g><g><ellipse cx="520" cy="246" rx="48" ry="14" fill="#8a5a2a"/><path d="M472 246 V276 Q520 300 568 276 V246 Q520 268 472 246Z" fill="#a8683a" stroke="#6b3f20" stroke-width="2.6"/><ellipse cx="520" cy="247" rx="40" ry="9.6" fill="#f3ecd8"/></g><g transform="translate(392 218) scale(.5)">'+P.rags+'</g>';
+  return h+dream()+(o.inner||'');
+};
+ART.scenes.paperYard.label='A picture in the mind: a paper maker’s yard beside a stream, with tubs of wet pulp and sheets drying on a line';
+/* a round city on a wide river: brick houses, a round wall, a bridge of boats */
+ART.scenes.roundCity=function(o){
+  var h=skyDay('hq1','#ffcf9a','#fff3dc'),i,x,t;
+  h+='<circle cx="250" cy="56" r="24" fill="#fff0b0"/>';
+  for(i=0;i<18;i++){x=214+i*21;t=104+((i*29)%5)*8;h+='<rect x="'+x+'" y="'+t+'" width="20" height="'+(170-t)+'" fill="'+(i%3===0?'#dba46c':i%3===1?'#cf9358':'#e6b984')+'" stroke="#a06a38" stroke-width="1.6"/><path d="M'+(x+7)+' '+(t+20)+' v-6 q3 -5 6 0 v6z" fill="#6b4526"/>';}
+  h+='<path d="M334 104 Q334 66 400 60 Q466 66 466 104Z" fill="#6fa8a0" stroke="#3f7068" stroke-width="2.6"/><path d="M400 60 V48" stroke="#8a6a1a" stroke-width="3"/><circle cx="400" cy="46" r="4" fill="#e8b948"/>';
+  h+='<path d="M176 150 Q400 126 624 150 V206 Q400 226 176 206Z" fill="#c98a50" stroke="#8a5a2c" stroke-width="3"/><path d="M176 150 Q400 126 624 150 V160 Q400 136 176 160Z" fill="#dba46c" stroke="#8a5a2c" stroke-width="2"/><g fill="#b0743e" stroke="#8a5a2c" stroke-width="2.4"><rect x="222" y="132" width="34" height="80"/><rect x="544" y="132" width="34" height="80"/><rect x="164" y="134" width="30" height="76"/><rect x="606" y="134" width="30" height="76"/></g><path d="'+archPath(400,50,148,216)+'" fill="#6b4526" stroke="#8a5a2c" stroke-width="3"/>';
+  h+=dateTree(120,218,.9)+dateTree(690,218,1);
+  h+='<rect y="212" width="800" height="22" fill="#cfc384"/><rect y="230" width="800" height="62" fill="#5fa8cc"/><g fill="none" stroke="#c2e4f2" stroke-width="2.4" stroke-linecap="round"><path d="M50 250 q14 -6 28 0 t28 0 M230 272 q14 -6 28 0 t28 0 M500 252 q14 -6 28 0 t28 0 M660 274 q14 -6 28 0 t28 0"/></g>';
+  h+='<path d="M372 218 L340 296 H460 L428 218Z" fill="#b98a56" stroke="#7a5530" stroke-width="2.4"/><path d="M366 236 H434 M358 256 H442 M350 276 H450" stroke="#7a5530" stroke-width="2.4"/><rect y="290" width="800" height="50" fill="#d8c48c"/><path d="M0 292 H800" stroke="#a88f54" stroke-width="3"/>';
+  return h+dream()+(o.inner||'');
+};
+ART.scenes.roundCity.label='A picture in the mind: a brick city with a round wall beside a wide river';
+/* a harbour town by a blue sea */
+ART.scenes.seaCity=function(o){
+  var h=skyDay('hc1','#7fc4ea','#e6f5fb'),i,x,t,cl=['#fff3dc','#f6d9b0','#f3c6a0','#ffe9c4'];
+  h+='<path d="M0 176 L90 110 L190 160 L300 84 L420 156 L520 104 L640 160 L800 120 V220 H0Z" fill="#9dbb86" stroke="#6f9060" stroke-width="2"/>';
+  for(i=0;i<16;i++){x=216+i*24;t=116+((i*31)%6)*8;h+='<rect x="'+x+'" y="'+t+'" width="24" height="'+(194-t)+'" fill="'+cl[i%4]+'" stroke="#b08a5c" stroke-width="1.6"/><path d="M'+(x-2)+' '+t+' L'+(x+12)+' '+(t-10)+' L'+(x+26)+' '+t+'Z" fill="#c9653d" stroke="#8a3f22" stroke-width="1.6"/><rect x="'+(x+8)+'" y="'+(t+12)+'" width="8" height="11" rx="3" fill="#5f8aa8"/>';}
+  h+='<rect y="192" width="800" height="16" fill="#cbb58a" stroke="#94784a" stroke-width="2"/><rect y="206" width="800" height="134" fill="#3f9ac4"/><g fill="none" stroke="#a9daf0" stroke-width="2.6" stroke-linecap="round"><path d="M40 236 q14 -6 28 0 t28 0 M200 262 q14 -6 28 0 t28 0 M420 236 q14 -6 28 0 t28 0 M620 262 q14 -6 28 0 t28 0 M320 300 q14 -6 28 0 t28 0 M560 310 q14 -6 28 0 t28 0"/></g>';
+  function ship(x,y,s,c){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 40 H90 Q84 62 68 64 H22 Q6 62 0 40Z" fill="#8a5a2a" stroke="#5a3818" stroke-width="3" stroke-linejoin="round"/><path d="M44 40 V-28" stroke="#5a3818" stroke-width="4"/><path d="M46 -26 Q86 -4 82 32 H46Z" fill="'+c+'" stroke="#a88a5c" stroke-width="2.6"/><path d="M42 -14 Q18 8 16 32 H42Z" fill="#fff6e2" stroke="#a88a5c" stroke-width="2.6"/></g>';}
+  h+=ship(230,196,.8,'#ffd9a0')+ship(500,206,.95,'#f3b09a')+ship(90,216,.7,'#fff6e2')+ship(676,200,.8,'#ffd9a0');
+  return h+dream()+(o.inner||'');
+};
+ART.scenes.seaCity.label='A picture in the mind: a harbour town by a blue sea, with sailing ships';
+/* a tall wooden clock tower at night, lanterns, and a big wheel turned by water */
+ART.scenes.clockTown=function(o){
+  var h=skyDay('hk1','#101a44','#4a4f8c'),i,a;
+  h+='<g fill="#fff">'+[[250,30],[300,58],[352,22],[470,30],[520,62],[560,26],[120,50],[660,44],[720,20],[60,24]].map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2"/>';}).join('')+'</g><circle cx="600" cy="60" r="20" fill="#fff3c4"/>';
+  function house(x,w,y){return '<rect x="'+(x+8)+'" y="'+y+'" width="'+(w-16)+'" height="'+(232-y)+'" fill="#7a4a34" stroke="#3f2418" stroke-width="2"/><path d="M'+(x-6)+' '+(y+4)+' Q'+(x+w*.2)+' '+(y-6)+' '+(x+w/2)+' '+(y-26)+' Q'+(x+w*.8)+' '+(y-6)+' '+(x+w+6)+' '+(y+4)+'Z" fill="#3f5a5a" stroke="#1f3232" stroke-width="2.4" stroke-linejoin="round"/><rect x="'+(x+w/2-10)+'" y="'+(y+20)+'" width="20" height="24" fill="#ffd98a" stroke="#3f2418" stroke-width="2"/>';}
+  h+=house(20,110,160)+house(140,90,172)+house(228,84,150)+house(500,84,156)+house(590,100,168)+house(696,96,154);
+  /* the tower: three floors */
+  h+='<path d="M338 236 V96 H462 V236Z" fill="#a8562e" stroke="#4f2412" stroke-width="3"/><path d="M322 100 Q352 88 400 52 Q448 88 478 100Z" fill="#4a6a68" stroke="#1f3232" stroke-width="3" stroke-linejoin="round"/><path d="M326 146 H474 V156 H326Z M326 196 H474 V204 H326Z" fill="#7a3c20" stroke="#4f2412" stroke-width="2.4"/><g fill="#ffd98a" stroke="#4f2412" stroke-width="2"><rect x="352" y="108" width="24" height="34"/><rect x="388" y="108" width="24" height="34"/><rect x="424" y="108" width="24" height="34"/><rect x="352" y="160" width="96" height="32"/></g>';
+  h+='<g fill="#c4553d">'+[364,384,404,424].map(function(x,i){return '<path d="M'+x+' 190 v-14 q6 -8 12 0 v14z"/><circle cx="'+(x+6)+'" cy="170" r="4" fill="#8a4a2c"/>';}).join('')+'</g>';
+  h+='<g fill="none" stroke="#e8c08a"><circle cx="400" cy="222" r="17" stroke-width="4"/>';
+  for(i=0;i<4;i++){a=i*Math.PI/4;h+='<path d="M'+r1(400-17*Math.cos(a))+' '+r1(222-17*Math.sin(a))+' L'+r1(400+17*Math.cos(a))+' '+r1(222+17*Math.sin(a))+'" stroke-width="2.4"/>';}
+  h+='</g><rect y="232" width="800" height="108" fill="#5a5a7a"/><path d="M0 234 H800" stroke="#3a3a58" stroke-width="4"/><g stroke="#6e6e90" stroke-width="2"><path d="M0 262 H800 M0 294 H800 M130 236 l-20 26 M330 236 l-6 26 M470 236 l6 26 M660 236 l20 26 M230 262 l-20 32 M560 262 l16 32"/></g>';
+  h+=[250,318,482,560].map(function(x){return '<circle cx="'+x+'" cy="146" r="15" fill="#ffb84a" opacity=".3"/><path d="M'+x+' 126 V136" stroke="#e8c08a" stroke-width="2"/><ellipse cx="'+x+'" cy="146" rx="8" ry="10" fill="#e4572e" stroke="#8a2a12" stroke-width="2"/>';}).join('');
+  return h+dream()+(o.inner||'');
+};
+ART.scenes.clockTown.label='A picture in the mind: a tall wooden clock tower at night, with lanterns';
+
+
 /* ==================== canvas helpers for the toys (global ctx, 520 x 340) ==================== */
 var MK=window.MK={};
+MK.arch=MK_ARCH;
 /* a picture of a prop, centred on x,y, s wide */
 MK.pic=function(name,x,y,s){var im=ART.sprite('prop|'+name,ART.props[name]||'',100,100);if(im.complete&&im.naturalWidth)ctx.drawImage(im,x-s/2,y-s/2,s,s);};
 /* a cast member: x = middle, y = feet, h = height */
